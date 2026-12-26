@@ -29,7 +29,7 @@ export default function useDoctorDashboard() {
 
       const storedUser = readStoredUser();
       if (!storedUser) {
-        setError("لم يتم تسجيل الدخول");
+        setError(localStorage.getItem("lang") === "en" ? "You are not logged in" : "لم يتم تسجيل الدخول");
         return;
       }
       setDoctor(storedUser);
@@ -51,7 +51,7 @@ export default function useDoctorDashboard() {
       setAppointments(filtered);
     } catch (err) {
       console.error(err);
-      setError("حدث خطأ أثناء تحميل البيانات");
+      setError(localStorage.getItem("lang") === "en" ? "An error occurred while loading data" : "حدث خطأ أثناء تحميل البيانات");
     } finally {
       setLoading(false);
     }
@@ -72,7 +72,7 @@ export default function useDoctorDashboard() {
         prev.map((a) => (a.id === id ? { ...a, status: "completed" } : a))
       );
     } catch (err) {
-      alert("حدث خطأ أثناء تحديث الموعد");
+      alert(localStorage.getItem("lang") === "en" ? "An error occurred while updating the appointment" : "حدث خطأ أثناء تحديث الموعد");
     }
   };
 

@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import sendAppointmentEmail from "../../../utils/sendAppointmentEmail";
+import { useLang } from "../../../i18n.jsx";
 
 export default function AddAppointment() {
+  const { t } = useLang();
   const { id } = useParams();
   const [doctor, setDoctor] = useState(null);
   const [patients, setPatients] = useState([]);
@@ -84,15 +86,15 @@ export default function AddAppointment() {
           { date: form.date, time: form.time },
           doctor
         );
-        alert("✅ تم إضافة الموعد وإرسال الإيميل");
+        alert(t("appointmentAddedEmail"));
       } else {
-        alert("✅ تم إضافة الموعد (بدون إرسال إيميل)");
+        alert(t("appointmentAddedNoEmail"));
       }
 
       window.location.href = "/dashboard";
     } catch (err) {
       console.error("❌ فشل إضافة الموعد:", err);
-      alert("❌ فشل إضافة الموعد");
+      alert(t("appointmentAddFailed"));
     }
   };
 
@@ -103,7 +105,7 @@ export default function AddAppointment() {
         className="bg-white p-6 rounded-xl shadow w-full max-w-md space-y-3"
       >
         <h2 className="text-xl font-bold text-center text-indigo-700">
-          ➕ إضافة موعد
+          {t("addAppointmentTitle")}
         </h2>
 
         <input
@@ -120,7 +122,7 @@ export default function AddAppointment() {
           className="w-full border p-2 rounded"
           required
         >
-          <option value="">-- اختر المريض --</option>
+          <option value="">{t("choosePatient")}</option>
           {patients.map((p) => (
             <option key={p.id} value={p.id}>
               {p.name}
@@ -148,13 +150,13 @@ export default function AddAppointment() {
           name="notes"
           value={form.notes}
           onChange={onChange}
-          placeholder="ملاحظات"
+          placeholder={t("notes")}
           rows={3}
           className="w-full border p-2 rounded"
         ></textarea>
 
         <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded">
-          حفظ الموعد
+          {t('saveAppointment')}
         </button>
       </form>
     </div>

@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import { useLang } from "../../../i18n.jsx";
 
 export default function EditDoctor() {
+  const { t } = useLang();
   const { id } = useParams(); // رقم الدكتور من الرابط
   const navigate = useNavigate();
   const [form, setForm] = useState({
@@ -21,7 +23,7 @@ export default function EditDoctor() {
       .then((res) => setForm(res.data))
       .catch((err) => {
         console.error("❌ خطأ في تحميل البيانات", err);
-        alert("فشل تحميل بيانات الدكتور");
+        alert(t("loadDoctorFailed"));
       });
   }, [id]);
 
@@ -38,11 +40,11 @@ export default function EditDoctor() {
         form,
         { headers }
       );
-      alert("✅ تم التحديث بنجاح");
+      alert(t("updateSuccess"));
       navigate("/dashboard");
     } catch (err) {
       console.error("❌ فشل التحديث", err);
-      alert("حدث خطأ أثناء التحديث");
+      alert(t("updateError"));
     }
   };
 
@@ -52,27 +54,27 @@ export default function EditDoctor() {
         onSubmit={handleSubmit}
         className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md space-y-3"
       >
-        <h2 className="text-2xl font-bold text-center">تعديل بيانات الدكتور</h2>
+        <h2 className="text-2xl font-bold text-center">{t("editDoctorTitle")}</h2>
 
         <input
           name="name"
           value={form.name}
           onChange={handleChange}
-          placeholder="الاسم"
+          placeholder={t("name")}
           className="border p-2 w-full rounded"
         />
         <input
           name="email"
           value={form.email}
           onChange={handleChange}
-          placeholder="البريد الإلكتروني"
+          placeholder={t("emailFull")}
           className="border p-2 w-full rounded"
         />
         <input
           name="specialty"
           value={form.specialty}
           onChange={handleChange}
-          placeholder="التخصص"
+          placeholder={t("specialty")}
           className="border p-2 w-full rounded"
         />
 
@@ -80,7 +82,7 @@ export default function EditDoctor() {
           type="submit"
           className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
         >
-          تحديث
+          {t('update')}
         </button>
       </form>
     </div>

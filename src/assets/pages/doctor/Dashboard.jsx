@@ -3,8 +3,10 @@ import DoctorProfile from "../../../components/DoctorProfile";
 import Pagination from '@mui/material/Pagination';
 import { useState } from "react";
 import Countdown from "react-countdown";
+import { useLang } from "../../../i18n.jsx";
 
 export default function DoctorDashboard() {
+  const { t } = useLang();
   const { doctor, appointments, loading, error ,completeAppointment ,role } = useDoctorDashboard();
   const [dateFilter, setDateFilter] = useState({ from: "", to: "" });
   const [status, setStatus] = useState("");
@@ -15,7 +17,7 @@ export default function DoctorDashboard() {
 if (role !== "doctor") {
     return (
       <div className="text-center text-red-600 mt-10 text-xl">
-        🚫 ممنوع الدخول - هذه الصفحة مخصصة للمرضى فقط
+        {t("accessDenied")}
       </div>
     );
   }
@@ -29,7 +31,7 @@ if (role !== "doctor") {
   const totalCancelled = appointments.filter(a => a.status === "cancelled").length;
   const totalCompleted = appointments.filter(a => a.status === "completed").length;
 
-  if (loading) return <p className="p-6">⏳ جاري تحميل البيانات...</p>;
+  if (loading) return <p className="p-6">{t("loadingData")}</p>;
   if (error) return <p className="p-6 text-red-500">{error}</p>;
 
   // ✅ فلترة المواعيد حسب التاريخ + الحالة + البحث بالاسم
@@ -55,13 +57,13 @@ if (role !== "doctor") {
 
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-6">
-      <h1 className="text-3xl font-bold text-center">أهلاً، د. {doctor?.name}</h1>
+      <h1 className="text-3xl font-bold text-center">{t("helloDoctor")}{doctor?.name}</h1>
 
       {/* ✅ الموعد القادم */}
   {nextAppointment && (
   <div className="bg-blue-100 text-blue-800 p-4 rounded mt-4">
     <span className={nextAppointment.status === 'completed' ? "text-green-600" : "text-gray-600"}>
-      الموعد القادم بعد:{" "}
+      {t("nextAppointmentIn")}
     </span>
     <Countdown date={new Date(`${nextAppointment.date}T${nextAppointment.time}`)} />
   </div>
@@ -79,7 +81,7 @@ if (role !== "doctor") {
       {/* ✅ فلاتر التاريخ والحالة */}
       <div className="flex gap-4 flex-wrap mt-4 items-end">
         <div>
-          <label className="block text-sm">من</label>
+          <label className="block text-sm">{t("from")}</label>
           <input
             type="date"
             value={dateFilter.from}
@@ -91,7 +93,7 @@ if (role !== "doctor") {
           />
         </div>
         <div>
-          <label className="block text-sm">إلى</label>
+          <label className="block text-sm">{t("to")}</label>
           <input
             type="date"
             value={dateFilter.to}
@@ -103,7 +105,7 @@ if (role !== "doctor") {
           />
         </div>
         <div>
-          <label className="block text-sm">الحالة</label>
+          <label className="block text-sm">{t("status")}</label>
           <select
             value={status}
             onChange={(e) => {
@@ -112,10 +114,10 @@ if (role !== "doctor") {
             }}
             className="border px-3 py-2 rounded"
           >
-            <option value="">كل الحالات</option>
-            <option value="completed">تم</option>
-            <option value="cancelled">ملغاة</option>
-            <option value="pending">قيد التنفيذ</option>
+            <option value="">{t("allStatuses")}</option>
+            <option value="completed">{t("done")}</option>
+            <option value="cancelled">{t("cancelledF")}</option>
+            <option value="pending">{t("inProgress")}</option>
           </select>
         </div>
 
@@ -129,14 +131,14 @@ if (role !== "doctor") {
           }}
           className="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 transition"
         >
-          إعادة تعيين
+          {t('reset')}
         </button>
       </div>
 
       {/* ✅ حقل البحث */}
       <input
         type="search"
-        placeholder="ابحث باسم المريض..."
+        placeholder={t("searchPatient")}
         value={search}
         onChange={(e) => {
           setSearch(e.target.value);
@@ -147,25 +149,25 @@ if (role !== "doctor") {
 
       {/* ✅ عدد النتائج */}
       <p className="text-sm text-gray-600 mt-2">
-        عدد النتائج المعروضة: {filteredAppointments.length}
+        {t("resultsShown")}{filteredAppointments.length}
       </p>
 
       {/* ✅ جدول المواعيد */}
       <div className="overflow-x-auto">
         <table className="min-w-full table-auto border border-gray-300 mt-4">
           <thead>
-            <tr className="bg-gray-100 text-right">
-              <th className="border p-2">اسم المريض</th>
-              <th className="border p-2">التاريخ</th>
-              <th className="border p-2">الوقت</th>
-              <th className="border p-2">الحالة</th>
-              <th className="border p-2">ملاحظات</th>
+            <tr className="bg-gray-100 text-start">
+              <th className="border p-2">{t("colPatientName")}</th>
+              <th className="border p-2">{t("colDate")}</th>
+              <th className="border p-2">{t("colTime")}</th>
+              <th className="border p-2">{t("colStatus")}</th>
+              <th className="border p-2">{t("colNotes")}</th>
             </tr>
           </thead>
           <tbody>
             {currentItems.length > 0 ? (
               currentItems.map((a, idx) => (
-                <tr key={idx} className={`text-right hover:bg-gray-50 ${isNext(a) ? "bg-blue-50 border-blue-400 border-l-4" : ""
+                <tr key={idx} className={`text-start hover:bg-gray-50 ${isNext(a) ? "bg-blue-50 border-blue-400 border-s-4" : ""
  }`} >
                   <td className="border p-2">{a.patient.name}</td>
                   <td className="border p-2">{a.date}</td>
@@ -180,17 +182,17 @@ if (role !== "doctor") {
                     }`}>
                   
                       {a.status === "completed"
-                        ? "تم"
+                        ? t("done")
                         : a.status === "cancelled"
-                        ? "ملغاة"
-                        : "قيد التنفيذ"}
+                        ? t("cancelledF")
+                        : t("inProgress")}
                     </span>
                  {a.status !== "completed" && (
   <button
     onClick={() => completeAppointment(a.id)} 
     className="text-sm bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 transition"
   >
-    تمّت
+    {t('markDone')}
   </button>
 )}
 
@@ -201,7 +203,7 @@ if (role !== "doctor") {
             ) : (
               <tr>
                 <td colSpan="5" className="text-center py-4">
-                  لا توجد مواعيد مطابقة للبحث أو الفلاتر.
+                  {t("noMatching")}
                 </td>
               </tr>
             )}
@@ -229,7 +231,7 @@ if (role !== "doctor") {
         }}
         className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition"
       >
-        تسجيل الخروج
+        {t('logout')}
       </button>
     </div>
   );

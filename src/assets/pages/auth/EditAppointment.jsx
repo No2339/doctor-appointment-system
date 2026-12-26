@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { useLang } from "../../../i18n.jsx";
 
 export default function EditAppointment() {
+  const { t } = useLang();
   const { id } = useParams();
   const navigate = useNavigate();
     const [data, setData] = useState([]);
@@ -40,17 +42,17 @@ export default function EditAppointment() {
   },
         
       );
-      alert("✅ تم التحديث بنجاح");
+      alert(t("updateSuccess"));
 window.location.href = `/doctors/${appointment.doctor_id}/show`;
     } catch (err) {
       console.error("❌ فشل التحديث", err);
-      alert("حدث خطأ أثناء التحديث");
+      alert(t("updateError"));
     }
   };
 
   return (
     <div className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md mt-10">
-      <h2 className="text-2xl font-bold mb-4">تعديل موعد</h2>
+      <h2 className="text-2xl font-bold mb-4">{t("editAppointmentTitle")}</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="date"
@@ -72,23 +74,23 @@ window.location.href = `/doctors/${appointment.doctor_id}/show`;
           onChange={handleChange}
           className="w-full border p-2 rounded"
         >
-<option value="pending">Pending</option>
-<option value="completed">completed</option>
-<option value="cancelled">cancelled</option>
+<option value="pending">{t("statusPending")}</option>
+<option value="completed">{t("statusCompleted")}</option>
+<option value="cancelled">{t("statusCancelled")}</option>
 
         </select>
         <textarea
           name="notes"
           value={appointment.notes}
           onChange={handleChange}
-          placeholder="ملاحظات"
+          placeholder={t("notes")}
           className="w-full border p-2 rounded"
         />
         <button
           type="submit"
           className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
         >
-          حفظ التعديلات
+          {t('saveChanges')}
         </button>
       </form>
     </div>

@@ -7,10 +7,11 @@ if (import.meta.env.VITE_USE_MOCK !== 'false') {
   await import('./mock.js')
 }
 import App from './App.jsx'
+import { LangProvider } from './i18n.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <LangProvider><App /></LangProvider>
    
   </StrictMode>, 
      

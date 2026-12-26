@@ -13,8 +13,10 @@ import AdminLogin from "./assets/pages/auth/AdminLogin";
 import Patientapp from "./assets/pages/auth/patientapp"
 import { FaHeartbeat } from "react-icons/fa";
  import Patient from "./assets/pages/patients/dashboard";
+import { useLang, LangToggle } from "./i18n.jsx";
   
 const Header = () => {
+  const { t } = useLang();
   const token = localStorage.getItem("token");
 
   const handleLogout = () => {
@@ -30,31 +32,32 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-6 flex flex-col items-center gap-5">
         <div className="flex items-center gap-3">
           <FaHeartbeat className="text-4xl text-pink-300 animate-pulse" />
-          <h1 className="text-5xl font-black tracking-tight">عيادتنا الرقمية</h1>
+          <h1 className="text-5xl font-black tracking-tight">{t('appName')}</h1>
         </div>
         <nav>
           <ul className="flex flex-wrap justify-center gap-6 text-lg">
             {!token ? (
               <>
-                <li><a href="/" className="hover:underline transition">الرئيسية</a></li>
-                <li><a href="/login" className="hover:underline transition">تسجيل الدخول</a></li>
-                <li><a href="/register" className="hover:underline transition">تسجيل</a></li>
+                <li><a href="/" className="hover:underline transition">{t('home')}</a></li>
+                <li><a href="/login" className="hover:underline transition">{t('login')}</a></li>
+                <li><a href="/register" className="hover:underline transition">{t('register')}</a></li>
               </>
             ) : (
               <>
-                <li><a href="/" className="hover:underline transition">الرئيسية</a></li>
+                <li><a href="/" className="hover:underline transition">{t('home')}</a></li>
                 {localStorage.getItem("role") === "doctor" ? (
-                  <li><a href="/doctor/dashboard" className="hover:underline transition">لوحة الطبيب</a></li>
+                  <li><a href="/doctor/dashboard" className="hover:underline transition">{t('doctorPanel')}</a></li>
                 ) : localStorage.getItem("role") === "admin" ? (
-                  <li><a href="/dashboard" className="hover:underline transition">لوحة الأدمن</a></li>
+                  <li><a href="/dashboard" className="hover:underline transition">{t('adminPanel')}</a></li>
                 ) : (
-                  <li><a href="/patients/dashboard" className="hover:underline transition">لوحة المريض</a></li>
+                  <li><a href="/patients/dashboard" className="hover:underline transition">{t('patientPanel')}</a></li>
                 )}
-                <li><button onClick={handleLogout} className="text-red-300 hover:underline">تسجيل الخروج</button></li>
+                <li><button onClick={handleLogout} className="text-red-300 hover:underline">{t('logout')}</button></li>
               </>
             )}
           </ul>
         </nav>
+        <LangToggle />
       </div>
     </header>
   );
@@ -64,6 +67,7 @@ const Header = () => {
 
 
 const Welcome = () => {
+  const { t } = useLang();
   const navigate = useNavigate();
     const { id } = useParams();
 // جايبه من تسجيل المريض
@@ -74,8 +78,8 @@ const Welcome = () => {
     <section className="relative h-[500px] bg-gradient-to-br from-blue-100 via-white to-indigo-100 flex items-center justify-center">
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1603398938378-b56d8eefa5b4?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center opacity-30"></div>
       <div className="relative z-10 bg-white bg-opacity-80 p-10 rounded-xl text-center shadow-2xl max-w-2xl">
-        <h2 className="text-4xl font-bold text-indigo-800">مرحبًا بك في عيادتنا الرقمية!</h2>
-        <p className="mt-4 text-gray-700">نحن هنا لتوفير أفضل تجربة رعاية صحية عبر الإنترنت بواسطة فريق طبي محترف ومتخصص.</p>
+        <h2 className="text-4xl font-bold text-indigo-800">{t('welcomeTitle')}</h2>
+        <p className="mt-4 text-gray-700">{t('welcomeText')}</p>
       <button
   onClick={() => {
     
@@ -84,7 +88,7 @@ const Welcome = () => {
   }}
   className="mt-6 bg-pink-500 hover:bg-pink-600 text-white font-semibold py-2 px-8 rounded-full transition shadow-md"
 >
-  احجز موعدًا الآن
+  {t('bookNow')}
 </button>
 
       </div>
@@ -94,18 +98,19 @@ const Welcome = () => {
 
 
 const Services = () => {
+  const { t } = useLang();
   const servicesData = [
-    { title: "استشارات طبية", description: "فريق متخصص يقدم لك استشارات طبية دقيقة.", icon: "🩺" },
-    { title: "تحاليل وفحوصات", description: "أحدث أجهزة الفحص الطبي الموثوقة.", icon: "🧪" },
-    { title: "علاج طبيعي", description: "جلسات مهنية للعلاج الطبيعي وإعادة التأهيل.", icon: "💪" },
-    { title: "التغذية الصحية", description: "خطط غذائية من أخصائيي التغذية لدعم نمط حياة صحي.", icon: "🥗" },
-    { title: "الصحة النفسية", description: "دعم واستشارات نفسية لتعزيز رفاهيتك.", icon: "🧠" },
-    { title: "تأهيل رياضي", description: "برامج تأهيل شاملة للرياضيين والمتعافين.", icon: "🏋️‍♂️" }
+    { title: t("svc1t"), description: t("svc1d"), icon: "🩺" },
+    { title: t("svc2t"), description: t("svc2d"), icon: "🧪" },
+    { title: t("svc3t"), description: t("svc3d"), icon: "💪" },
+    { title: t("svc4t"), description: t("svc4d"), icon: "🥗" },
+    { title: t("svc5t"), description: t("svc5d"), icon: "🧠" },
+    { title: t("svc6t"), description: t("svc6d"), icon: "🏋️‍♂️" }
   ];
 
   return (
     <section className="py-20 bg-white">
-      <h2 className="text-center text-4xl font-bold text-indigo-700 mb-12">خدماتنا المميزة</h2>
+      <h2 className="text-center text-4xl font-bold text-indigo-700 mb-12">{t('servicesTitle')}</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto px-6">
         {servicesData.map((s, idx) => (
           <div key={idx} className="bg-gradient-to-b from-white to-indigo-50 p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition">
@@ -120,10 +125,11 @@ const Services = () => {
 };
 
 const Footer = () => {
+  const { t } = useLang();
   return (
     <footer className="bg-indigo-700 text-white text-center py-6 mt-10">
       <p className="text-sm">📞 123-456-7890 | 📧 info@healthcenter.com</p>
-      <p className="mt-2 text-xs">جميع الحقوق محفوظة &copy; 2025 - عيادتنا الرقمية</p>
+      <p className="mt-2 text-xs">{t('rights')}</p>
     </footer>
   );
 };

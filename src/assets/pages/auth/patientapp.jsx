@@ -3,8 +3,10 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
+import { useLang } from "../../../i18n.jsx";
 
 export default function BookAppointment() {
+  const { t, ts } = useLang();
   const [specialty, setSpecialty] = useState("");
   const [doctor, setDoctor] = useState("");
   const [date, setDate] = useState(null);
@@ -19,40 +21,40 @@ export default function BookAppointment() {
     عظام: ["د. محمد علي"]
   };
 
-  const availableTimes = ["10:00 صباحًا", "12:00 ظهرًا", "2:00 مساءً", "4:00 مساءً"];
+  const availableTimes = [t("time10"), t("time12"), t("time14"), t("time16")];
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!specialty || !doctor || !date || !time) {
-      toast.error("يرجى تعبئة جميع الحقول المطلوبة");
+      toast.error(t("fillRequired"));
       return;
     }
-    toast.success("✅ تم حجز الموعد بنجاح!");
+    toast.success(t("bookingSuccess"));
     // من هنا ترسل البيانات للسيرفر أو تخزن في قاعدة البيانات
   };
 
   return (
     <div className="max-w-3xl mx-auto mt-10 bg-white shadow-lg p-8 rounded-lg">
-      <h2 className="text-3xl font-bold text-blue-700 mb-6 text-center">📅 احجز موعدك</h2>
+      <h2 className="text-3xl font-bold text-blue-700 mb-6 text-center">{t("bookYourAppointment")}</h2>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block mb-1 text-gray-700">🩺 اختر التخصص:</label>
+          <label className="block mb-1 text-gray-700">{t("chooseSpecialty")}</label>
           <select value={specialty} onChange={(e) => {
             setSpecialty(e.target.value);
             setDoctor("");
           }} className="w-full p-2 border rounded">
-            <option value="">-- اختر --</option>
+            <option value="">{t("choose")}</option>
             {specialties.map((spec, idx) => (
-              <option key={idx} value={spec}>{spec}</option>
+              <option key={idx} value={spec}>{ts(spec)}</option>
             ))}
           </select>
         </div>
 
         {specialty && (
           <div>
-            <label className="block mb-1 text-gray-700">👨‍⚕️ اختر الطبيب:</label>
+            <label className="block mb-1 text-gray-700">{t("chooseDoctorLabel")}</label>
             <select value={doctor} onChange={(e) => setDoctor(e.target.value)} className="w-full p-2 border rounded">
-              <option value="">-- اختر --</option>
+              <option value="">{t("choose")}</option>
               {doctors[specialty].map((doc, idx) => (
                 <option key={idx} value={doc}>{doc}</option>
               ))}
@@ -61,7 +63,7 @@ export default function BookAppointment() {
         )}
 
         <div>
-          <label className="block mb-1 text-gray-700">📆 اختر التاريخ:</label>
+          <label className="block mb-1 text-gray-700">{t("chooseDate")}</label>
           <DatePicker
             selected={date}
             onChange={(date) => setDate(date)}
@@ -72,7 +74,7 @@ export default function BookAppointment() {
         </div>
 
         <div>
-          <label className="block mb-1 text-gray-700">🕐 اختر الوقت:</label>
+          <label className="block mb-1 text-gray-700">{t("chooseTime")}</label>
           <div className="grid grid-cols-2 gap-3">
             {availableTimes.map((slot, idx) => (
               <button type="button" key={idx} onClick={() => setTime(slot)}
@@ -84,23 +86,23 @@ export default function BookAppointment() {
         </div>
 
         <div>
-          <label className="block mb-1 text-gray-700">📄 ملاحظات (اختياري):</label>
+          <label className="block mb-1 text-gray-700">{t("notesOptional")}</label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={4}
             className="w-full p-2 border rounded"
-            placeholder="اكتب حالتك الصحية أو سبب الزيارة..."
+            placeholder={t("notesPlaceholder")}
           />
         </div>
 
         <button type="submit" className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded w-full">
-          تأكيد الحجز
+          {t('confirmBooking')}
         </button>
       </form>
 
       {/* ✅ مكون ToastContainer لعرض الإشعارات */}
-      <ToastContainer position="top-right" autoClose={3000} />
+      <ToastContainer position="top-right" autoClose={3000} rtl={localStorage.getItem("lang") !== "en"} />
     </div>
   );
 }

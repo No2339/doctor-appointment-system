@@ -3,8 +3,10 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Dialog, Transition } from "@headlessui/react";
 import sendAppointmentEmail from "../../../utils/sendAppointmentEmail";
+import { useLang } from "../../../i18n.jsx";
 
 export default function AddAppointment() {
+  const { t } = useLang();
   const { id } = useParams();
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
@@ -121,10 +123,10 @@ const onSubmit = async (e) => {
       );
       console.log("📧 تم إرسال الإيميل للطبيب");
     }
-    alert("✅ تم إضافة الموعد بنجاح");
+    alert(t("appointmentAdded"));
   } catch (err) {
     console.error("❌ فشل إضافة الموعد:", err);
-    alert("❌ فشل إضافة الموعد");
+    alert(t("appointmentAddFailed"));
   }
 };
 
@@ -137,20 +139,20 @@ const onSubmit = async (e) => {
           <div className="fixed inset-0 flex items-center justify-center">
             <Dialog.Panel className="bg-white p-6 rounded-2xl shadow-xl">
               <Dialog.Title className="text-lg font-medium text-red-600">
-                ⚠️ تسجيل الدخول مطلوب
+                {t("loginRequired")}
               </Dialog.Title>
               <div className="mt-4 flex gap-4">
                 <button
                   className="bg-blue-600 text-white px-4 py-2 rounded"
                   onClick={() => navigate("/login")}
                 >
-                  🔐 دخول
+                  {t("loginBtn")}
                 </button>
                 <button
                   className="bg-green-600 text-white px-4 py-2 rounded"
                   onClick={() => navigate("/register")}
                 >
-                  🆕 إنشاء حساب
+                  {t("createAccount")}
                 </button>
               </div>
             </Dialog.Panel>
@@ -165,13 +167,13 @@ const onSubmit = async (e) => {
             className="bg-white p-6 rounded-xl shadow w-full max-w-md space-y-3"
           >
             <h2 className="text-xl font-bold text-center text-indigo-700">
-              ➕ إضافة موعد
+              {t("addAppointmentTitle")}
             </h2>
 <input
   value={
     user.patient
       ? `ID: ${user.patient.id} - ${user.patient.name}`
-      : "جاري التحميل..."
+      : t("loading")
   }
   disabled
   className="w-full border p-2 rounded bg-gray-100"
@@ -185,7 +187,7 @@ const onSubmit = async (e) => {
               className="w-full border p-2 rounded"
               required
             >
-              <option value="">-- اختر الطبيب --</option>
+              <option value="">{t("chooseDoctor")}</option>
               {doctors.map((doc) => (
                 <option key={doc.id} value={doc.id}>
                   {doc.name}
@@ -213,13 +215,13 @@ const onSubmit = async (e) => {
               name="notes"
               value={form.notes}
               onChange={onChange}
-              placeholder="ملاحظات"
+              placeholder={t("notes")}
               rows={3}
               className="w-full border p-2 rounded"
             ></textarea>
 
             <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded">
-              حفظ الموعد
+              {t('saveAppointment')}
             </button>
           </form>
         </div>

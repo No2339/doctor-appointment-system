@@ -2,8 +2,10 @@
 import { useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
+import { useLang } from "../../../i18n.jsx";
 
 export default function Login() {
+  const { t } = useLang();
   const redirectTo = localStorage.getItem("redirect_after_login");
   const [form, setForm] = useState({ email: "", password: "" });
   const { id } = useParams();
@@ -65,7 +67,7 @@ console.log(`🎭 الدور: ${role}`);
       }
 
     } catch (err) {
-      alert("❌ فشل الدخول");
+      alert(t("loginFailed"));
       console.error(err);
     }
   };
@@ -76,7 +78,7 @@ console.log(`🎭 الدور: ${role}`);
         type="email"
         name="email"
         onChange={handleChange}
-        placeholder="الإيميل"
+        placeholder={t("email")}
         required
         className="w-full p-2 mb-3 border rounded"
       />
@@ -84,7 +86,7 @@ console.log(`🎭 الدور: ${role}`);
         type="password"
         name="password"
         onChange={handleChange}
-        placeholder="كلمة المرور"
+        placeholder={t("password")}
         required
         className="w-full p-2 mb-3 border rounded"
       />
@@ -92,7 +94,7 @@ console.log(`🎭 الدور: ${role}`);
         type="submit"
         className="w-full bg-blue-600 text-white p-2 rounded"
       >
-        دخول
+        {t('enter')}
       </button>
     </form>
   );
